@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crack the Pattern: Math Puzzle — spot the hidden rule first</title>
+<meta name="description" content="Spot the hidden rule first. Matchsticks, neon, sequences, cross-math, rule deduction — over 1,000 stages of math brain puzzles. Works offline, with local versus for friends. Free on Google Play.">
+<!-- 영어판 — 한국어판(/games/crack-the-pattern/)을 옮긴 것. 용어는 Play 영어 등재(number-game2 store/*/listing_en.md)를 따른다 -->
+<link rel="canonical" href="https://momsmom14.github.io/en/games/crack-the-pattern/">
+<link rel="alternate" hreflang="ko" href="https://momsmom14.github.io/games/crack-the-pattern/">
+<link rel="alternate" hreflang="en" href="https://momsmom14.github.io/en/games/crack-the-pattern/">
+<link rel="alternate" hreflang="x-default" href="https://momsmom14.github.io/games/crack-the-pattern/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fdeee5">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="momsmom">
+<meta property="og:title" content="Crack the Pattern: Math Puzzle — spot the hidden rule first">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:description" content="Matchsticks, neon, sequences, cross-math, rule deduction — over 1,000 stages of math brain puzzles.">
+<meta property="og:image" content="https://momsmom14.github.io/games/crack-the-pattern/img/og-en.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Crack the Pattern — Math Puzzle">
+<meta property="og:url" content="https://momsmom14.github.io/en/games/crack-the-pattern/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crack the Pattern: Math Puzzle">
+<meta name="twitter:description" content="Spot the hidden rule first. Over 1,000 stages of math brain puzzles.">
+<meta name="twitter:image" content="https://momsmom14.github.io/games/crack-the-pattern/img/og-en.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://momsmom14.github.io/en/games/crack-the-pattern/", "url": "https://momsmom14.github.io/en/games/crack-the-pattern/", "name": "Crack the Pattern: Math Puzzle", "inLanguage": "en", "isPartOf": {"@id": "https://momsmom14.github.io/#site"}, "about": {"@id": "https://momsmom14.github.io/en/games/crack-the-pattern/#game"}}, {"@type": "VideoGame", "@id": "https://momsmom14.github.io/en/games/crack-the-pattern/#game", "name": "Crack the Pattern: Math Puzzle", "alternateName": ["Crack the Pattern", "숫자 규칙 찾기"], "url": "https://momsmom14.github.io/en/games/crack-the-pattern/", "image": "https://momsmom14.github.io/games/crack-the-pattern/img/og-en.png", "description": "A math brain puzzle about spotting the hidden rule first. Matchsticks, neon, sequences, cross-math, rule deduction and more across 1,000+ stages, plus local versus on the same wifi.", "genre": ["Puzzle", "Math puzzle", "Brain game"], "gamePlatform": "Android", "operatingSystem": "Android", "applicationCategory": "GameApplication", "inLanguage": ["en", "ko"], "playMode": ["SinglePlayer", "MultiPlayer"], "installUrl": "https://play.google.com/store/apps/details?id=com.momsmom.crackthepattern", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://play.google.com/store/apps/details?id=com.momsmom.crackthepattern"}, "author": {"@id": "https://momsmom14.github.io/#org"}, "publisher": {"@id": "https://momsmom14.github.io/#org"}}]}</script>
+<link rel="icon" href="/games/crack-the-pattern/img/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/games/crack-the-pattern/img/icon.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  /* 앱과 같은 결 — 흰 종이 · 복숭아빛 그러데이션 · 굵은 먹선과 아래로 떨어지는 그림자 · 녹슨 주황 하나 */
+  :root {
+    --ink: #1d1a19;
+    --ink-soft: #5e5752;
+    --paper: #fffdfb;
+    --peach: #fdeee5;
+    --peach-2: #f8d9c6;
+    --accent: #c4501f;
+    --accent-soft: #f7d3bf;
+    --match: #cf9351;
+    --line: 2.5px;
+    --r-lg: 26px;
+    --r-md: 16px;
+    --f: 'Pretendard Variable', Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; color: var(--ink); font: 500 16px/1.7 var(--f);
+    background: var(--peach);
+    word-break: keep-all; overflow-wrap: anywhere; overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+  .box { background: var(--paper); border: var(--line) solid var(--ink); border-radius: var(--r-lg); box-shadow: 5px 6px 0 var(--ink); }
+
+  /* ── 머리 ── */
+  .top { position: sticky; top: 0; z-index: 10; background: rgba(255,250,246,.9); backdrop-filter: blur(8px); border-bottom: var(--line) solid var(--ink); }
+  .top .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  .home-link { text-decoration: none; font-weight: 800; font-size: 14px; padding: 5px 10px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); white-space: nowrap; }
+  .home-link:hover { background: var(--accent-soft); }
+  .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--ink); }
+  .nav { margin-left: auto; display: flex; gap: 4px; }
+  .nav a { text-decoration: none; font-weight: 700; font-size: 15px; padding: 6px 12px; border-radius: 999px; }
+  .nav a:hover { background: var(--accent-soft); }
+  @media (max-width: 760px) { .nav { display: none; } .top .btn-play { margin-left: auto; } }
+  @media (max-width: 420px) { .home-link span, .brand span { display: none; } }
+
+  /* ── 버튼 ── */
+  .btn-play {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px 12px 18px; border-radius: 999px;
+    background: var(--ink); color: #fff; border: var(--line) solid var(--ink); box-shadow: 4px 5px 0 var(--accent);
+    font-weight: 800; font-size: 18px; text-decoration: none; transition: transform .12s, box-shadow .12s;
+  }
+  .btn-play:hover { transform: translate(-1px, -2px); box-shadow: 5px 7px 0 var(--accent); }
+  .btn-play:active { transform: translate(3px, 4px); box-shadow: 1px 1px 0 var(--accent); }
+  .btn-play svg { width: 22px; height: 22px; flex: none; }
+  .btn-play small { display: block; font-size: 11px; font-weight: 700; opacity: .75; margin-bottom: -4px; }
+  .top .btn-play { padding: 7px 16px 7px 12px; font-size: 15px; box-shadow: 3px 3px 0 var(--accent); }
+  .top .btn-play small { display: none; }
+
+  /* ── 첫 화면 ── */
+  .hero { padding: 60px 0 70px; background: linear-gradient(160deg, #fffaf6 0%, var(--peach) 55%, var(--peach-2) 100%); border-bottom: var(--line) solid var(--ink); }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; }
+  .mark { width: 88px; height: 88px; border-radius: 22px; border: var(--line) solid var(--ink); box-shadow: 4px 5px 0 var(--ink); margin-bottom: 22px; }
+  h1 { margin: 0; font-weight: 900; font-size: clamp(46px, 7.4vw, 82px); line-height: 1.05; letter-spacing: -.04em; }
+  h1 .sub { display: block; margin-top: 10px; font-size: .42em; color: var(--accent); letter-spacing: -.02em; }
+  .en { margin: 10px 0 0; font-weight: 700; color: var(--ink-soft); letter-spacing: .01em; }
+  .lead { margin: 22px 0 18px; font-weight: 800; font-size: clamp(22px, 2.8vw, 30px); letter-spacing: -.03em; }
+  .chips { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .chips li { padding: 7px 18px; border: var(--line) solid var(--ink); border-radius: 999px; background: var(--paper); box-shadow: 3px 4px 0 var(--ink); font-weight: 800; font-size: 15px; }
+  .cta-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .cta-note { font-weight: 700; color: var(--ink-soft); font-size: 14px; }
+  .phone { justify-self: center; width: min(360px, 100%); border: 3px solid var(--ink); border-radius: 34px; overflow: hidden; box-shadow: 8px 10px 0 var(--ink); transform: rotate(2.5deg); background: var(--paper); }
+  @media (max-width: 860px) {
+    .hero { padding: 36px 0 50px; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
+    .phone { width: min(300px, 80%); }
+  }
+
+  /* ── 공통 머리 ── */
+  section { padding: 64px 0; }
+  .sec-head { text-align: center; margin-bottom: 34px; }
+  .kicker { display: inline-block; font-weight: 800; font-size: 13px; letter-spacing: .14em; color: var(--accent); }
+  h2 { margin: 6px 0 8px; font-weight: 900; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.2; letter-spacing: -.035em; }
+  .sec-head p { margin: 0; color: var(--ink-soft); font-weight: 600; }
+
+  /* ── 풀어 보기 ── */
+  .try-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .q { padding: 22px 22px 20px; display: flex; flex-direction: column; }
+  .q .tag { align-self: center; padding: 3px 14px; border: 2px solid var(--ink); border-radius: 999px; font-weight: 800; font-size: 13px; background: var(--peach); }
+  .q .lines { margin: 18px 0 16px; text-align: center; font-weight: 800; font-size: 26px; line-height: 1.6; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+  .q .lines .op { color: var(--accent); }
+  .q .ask { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 26px; }
+  .q input {
+    width: 86px; padding: 4px 8px; text-align: center; font: 800 24px var(--f); color: var(--accent);
+    border: var(--line) dashed var(--ink); border-radius: 12px; background: #fdf3ec;
+  }
+  .q input:focus { outline: none; border-style: solid; background: #fff; }
+  .q .row { margin-top: 16px; display: flex; gap: 8px; justify-content: center; }
+  .q button {
+    font: 800 15px var(--f); padding: 7px 16px; border-radius: 12px; cursor: pointer;
+    border: 2px solid var(--ink); background: var(--paper); box-shadow: 2px 3px 0 var(--ink); color: var(--ink);
+  }
+  .q button.check { background: var(--ink); color: #fff; box-shadow: 2px 3px 0 var(--accent); }
+  .q button:active { transform: translate(2px, 3px); box-shadow: none; }
+  .q .say { min-height: 3.2em; margin: 12px 0 0; text-align: center; font-weight: 700; font-size: 14px; color: var(--ink-soft); }
+  .q.ok { background: #fff6ef; }
+  .q.ok .say { color: var(--accent); }
+  .q.no { animation: shake .35s; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
+  @media (max-width: 860px) { .try-grid { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
+
+  /* ── 퍼즐 종류 ── */
+  .kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .kind { padding: 24px 24px 18px; }
+  .kind h3 { margin: 0 0 4px; font-weight: 900; font-size: 22px; letter-spacing: -.03em; }
+  .kind h3 small { margin-left: 6px; font-size: 14px; color: var(--accent); }
+  .kind ul { margin: 10px 0 0; padding: 0; list-style: none; }
+  .kind li { padding: 8px 0; border-top: 1.5px dashed #d8c8bd; }
+  .kind li b { font-weight: 800; }
+  .kind li span { display: block; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+  @media (max-width: 900px) { .kinds { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; } }
+
+  /* ── 특징 ── */
+  .feats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feat { padding: 22px 22px 18px; }
+  .feat .ico { width: 46px; height: 46px; border-radius: 14px; border: 2px solid var(--ink); background: var(--accent-soft); display: grid; place-items: center; margin-bottom: 12px; }
+  .feat .ico svg { width: 26px; height: 26px; }
+  .feat h3 { margin: 0 0 6px; font-weight: 900; font-size: 20px; letter-spacing: -.03em; }
+  .feat p { margin: 0; color: var(--ink-soft); font-size: 15px; line-height: 1.6; }
+  @media (max-width: 900px) { .feats { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .feats { grid-template-columns: 1fr; } }
+
+  /* ── 스크린샷 ── */
+  .shots { display: flex; gap: 18px; overflow-x: auto; padding: 6px 16px 22px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .shots img { width: 230px; flex: none; border: var(--line) solid var(--ink); border-radius: 22px; box-shadow: 4px 5px 0 var(--ink); scroll-snap-align: center; background: var(--paper); }
+  @media (min-width: 1100px) { .shots { justify-content: safe center; } }
+
+  /* ── 마무리 ── */
+  .final .box { padding: 40px 28px 30px; text-align: center; max-width: 760px; margin-inline: auto; }
+  .final .icon { width: 104px; height: 104px; border-radius: 26px; border: var(--line) solid var(--ink); box-shadow: 4px 5px 0 var(--ink); margin: 0 auto 18px; }
+  .final h2 { margin-top: 0; }
+  .final p.big { margin: 0 0 24px; font-weight: 700; color: var(--ink-soft); }
+  .notice { margin: 28px auto 0; padding: 16px 0 0; border-top: 1.5px dashed #d8c8bd; list-style: none; text-align: left; font-size: 13.5px; color: var(--ink-soft); max-width: 560px; }
+  .notice li { padding-left: 1em; text-indent: -1em; }
+  .notice li::before { content: '· '; }
+
+  footer { padding: 30px 0 40px; border-top: var(--line) solid var(--ink); background: rgba(255,253,251,.75); text-align: center; font-size: 14px; color: var(--ink-soft); }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; }
+  .lang { text-decoration: none; font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 2px solid currentColor; white-space: nowrap; }
+  .lang:hover { opacity: .75; }
+  @media (max-width: 760px) { .top .lang { margin-left: auto; } .top .btn-play { margin-left: 0 !important; } }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 3.6v16.8c0 .9 1 1.4 1.7.9l13.5-8.4c.7-.4.7-1.4 0-1.8L6.7 2.7C6 2.2 5 2.7 5 3.6Z" fill="#fff"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="home-link" href="/en/" aria-label="Back to momsmom games">←<span> momsmom</span></a>
+    <a class="brand" href="#"><img src="/games/crack-the-pattern/img/icon.webp" alt="" width="36" height="36"><span>Crack the Pattern</span></a>
+    <nav class="nav">
+      <a href="#try">Try it</a>
+      <a href="#kinds">Puzzles</a>
+      <a href="#features">Features</a>
+      <a href="#shots">Screenshots</a>
+    </nav>
+    <a class="lang" href="/games/crack-the-pattern/" hreflang="ko" lang="ko">한국어</a>
+    <a class="btn-play js-play" href="#"><svg><use href="#play"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="mark" src="/games/crack-the-pattern/img/icon.webp" alt="Crack the Pattern icon" width="88" height="88">
+        <h1>Crack the Pattern<span class="sub">Math Puzzle</span></h1>
+        <p class="en">숫자 규칙 찾기: 수학 두뇌 퍼즐</p>
+        <p class="lead">Spot the hidden rule first.</p>
+        <ul class="chips">
+          <li>Many kinds of math puzzle</li>
+          <li>1,000+ stages</li>
+          <li>Local versus</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn-play js-play" href="#"><svg><use href="#play"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+          <span class="cta-note">Free · Android · English / 한국어</span>
+        </div>
+      </div>
+      <div class="phone"><img src="/games/crack-the-pattern/img/ss_03_matchstick_en.webp" alt="Matchstick puzzle: move one stick to fix the equation" width="540" height="960"></div>
+    </div>
+  </div>
+
+  <section id="try">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">TRY IT</span>
+        <h2>"Oh — that's it."</h2>
+        <p>Feel that moment for yourself. Three puzzles — the rules are hidden.</p>
+      </div>
+      <div class="try-grid" id="quiz"></div>
+    </div>
+  </section>
+
+  <section id="kinds">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">PUZZLES</span>
+        <h2>Math puzzles on a single path</h2>
+        <p>Exactly one thing to do next. Every board is generated fresh — memorized answers get you nowhere.</p>
+      </div>
+      <div class="kinds">
+        <div class="kind box">
+          <h3>Arithmetic &amp; sequences<small>calculate and deduce</small></h3>
+          <ul>
+            <li><b>Rule deduction</b><span>Find the relation hidden between two numbers</span></li>
+            <li><b>Sequences</b><span>From arithmetic and geometric to Fibonacci and primes</span></li>
+            <li><b>Operator quiz</b><span>Drop in the missing operators to make it true</span></li>
+            <li><b>Equation Code</b><span>Read the color clues and guess the hidden equation</span></li>
+          </ul>
+        </div>
+        <div class="kind box">
+          <h3>Building &amp; construction<small>hands-on</small></h3>
+          <ul>
+            <li><b>Matchsticks</b><span>Move one stick to repair a false equation</span></li>
+            <li><b>Neon</b><span>Rotate and flip glowing segments into an equation</span></li>
+            <li><b>Cross-math</b><span>Every row and every column has to hold</span></li>
+            <li><b>Magic squares · Slide boards</b><span>Equal sums every way · push tiles until the equations line up</span></li>
+          </ul>
+        </div>
+        <div class="kind box">
+          <h3>Visual &amp; spatial<small>beyond what you see</small></h3>
+          <ul>
+            <li><b>Area</b><span>Cut and recombine to find the area</span></li>
+            <li><b>Counting</b><span>Count what you cannot see, too</span></li>
+            <li><b>Transforms</b><span>Rotation and reflection — pick the result</span></li>
+            <li><b>Hidden</b><span>Work out the number each shape stands for</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FEATURES</span>
+        <h2>Being stuck is not the end</h2>
+        <p>No timer, no penalty. One board at a time, at your own pace.</p>
+      </div>
+      <div class="feats">
+        <div class="feat box">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg></div>
+          <h3>Nothing to choose</h3>
+          <p>One button on the home screen: Continue. Past the 1,000 campaign stages, it keeps going — endlessly.</p>
+        </div>
+        <div class="feat box">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div>
+          <h3>A first step, not the answer</h3>
+          <p>A hint shows only the first step. Still stuck? Skip it — skipped stages come back later.</p>
+        </div>
+        <div class="feat box">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="8" r="3"/><path d="M2.5 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5M11 19c.6-3 2.8-5 5.5-5s4.9 2 5.5 5"/></svg></div>
+          <h3>Local versus</h3>
+          <p>Two to four friends on the same wifi solve the same boards at once. No sign-in, no server — phones talk directly.</p>
+        </div>
+        <div class="feat box">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></div>
+          <h3>Weekly rankings</h3>
+          <p>Your best stages of the week are your score, against players of similar skill. Playing well moves you, not playing long.</p>
+        </div>
+        <div class="feat box">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0"/><path d="M3 3l18 18"/></svg></div>
+          <h3>Works offline</h3>
+          <p>On the train or on a plane, exactly the same. Progress stays on your device — no account, no sign-up.</p>
+        </div>
+        <div class="feat box">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#1d1a19" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></svg></div>
+          <h3>English and Korean</h3>
+          <p>Starts in your device language; switch any time. Pick one of three profiles at the start and the difficulty fits you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shots">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">SCREENSHOTS</span>
+        <h2>Boards waiting for you</h2>
+      </div>
+    </div>
+    <div class="shots">
+      <img src="/games/crack-the-pattern/img/ss_01_guess_en.webp" alt="Rule deduction" loading="lazy" width="540" height="960">
+      <img src="/games/crack-the-pattern/img/ss_02_versus_race_en.webp" alt="Local versus" loading="lazy" width="540" height="960">
+      <img src="/games/crack-the-pattern/img/ss_03_matchstick_en.webp" alt="Matchsticks" loading="lazy" width="540" height="960">
+      <img src="/games/crack-the-pattern/img/ss_04_neon_en.webp" alt="Neon" loading="lazy" width="540" height="960">
+      <img src="/games/crack-the-pattern/img/ss_05_crossmath_en.webp" alt="Cross-math" loading="lazy" width="540" height="960">
+      <img src="/games/crack-the-pattern/img/ss_06_count_en.webp" alt="Counting" loading="lazy" width="540" height="960">
+      <img src="/games/crack-the-pattern/img/ss_07_sequence_en.webp" alt="Sequences" loading="lazy" width="540" height="960">
+      <img src="/games/crack-the-pattern/img/ss_08_hint_en.webp" alt="Hint" loading="lazy" width="540" height="960">
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="box">
+        <img class="icon" src="/games/crack-the-pattern/img/icon.webp" alt="Crack the Pattern icon" width="104" height="104">
+        <h2>Whoever spots<br>the hidden rule first wins</h2>
+        <p class="big">Crack the Pattern: Math Puzzle</p>
+        <a class="btn-play js-play" href="#"><svg><use href="#play"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+        <ul class="notice">
+          <li>Free to play. Contains ads.</li>
+          <li>A one-time in-app purchase removes ads, and it restores on a new device.</li>
+          <li>Plays offline (versus needs the same wifi; weekly rankings need an internet connection).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="https://sites.google.com/view/crack-the-pattern-privacy" target="_blank" rel="noopener">Privacy policy</a>
+      <a href="/en/">More games by momsmom</a>
+      <a href="mailto:momsmom14@gmail.com">Contact momsmom14@gmail.com</a>
+    </nav>
+    © 2026 momsmom · Crack the Pattern
+  </div>
+</footer>
+
+<script>
+  // Play 주소 — 한 곳에서만 바꾼다
+  const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.momsmom.crackthepattern';
+  for (const a of document.querySelectorAll('.js-play')) { a.href = PLAY_URL; a.target = '_blank'; a.rel = 'noopener'; }
+
+  // ── Try it — 한국어판과 같은 세 문제 ──
+  const QUIZ = [
+    { tag: 'Rule deduction', lines: ['3 <span class="op">✳</span> 2 = 11', '4 <span class="op">✳</span> 3 = 19', '5 <span class="op">✳</span> 2 = 17'],
+      ask: '6 <span class="op">✳</span> 3 =', answer: 27, hint: '3 × 2 = 6 … what else does it take to reach 11?', why: 'a ✳ b = a × b + a + b' },
+    { tag: 'Sequence', lines: ['2, 6, 12, 20, 30'],
+      ask: 'Next:', answer: 42, hint: 'Write down the gap between neighbors.', why: 'The gaps are 4, 6, 8, 10 … next is 12' },
+    { tag: 'Rule deduction', lines: ['5 <span class="op">✳</span> 3 = 22', '4 <span class="op">✳</span> 1 = 15', '7 <span class="op">✳</span> 9 = 40'],
+      ask: '6 <span class="op">✳</span> 6 =', answer: 30, hint: 'Try squaring the first number. 5 × 5 = 25', why: 'a ✳ b = a × a − b' },
+  ];
+  const quiz = document.getElementById('quiz');
+  QUIZ.forEach((q, i) => {
+    const el = document.createElement('div');
+    el.className = 'q box';
+    el.innerHTML =
+      '<span class="tag">' + q.tag + '</span>' +
+      '<div class="lines">' + q.lines.join('<br>') + '</div>' +
+      '<label class="ask"><span>' + q.ask + '</span><input inputmode="numeric" maxlength="4" aria-label="Answer ' + (i + 1) + '"></label>' +
+      '<div class="row"><button type="button" class="hint">Hint</button><button type="button" class="check">Check</button></div>' +
+      '<p class="say" aria-live="polite"></p>';
+    const input = el.querySelector('input'), say = el.querySelector('.say');
+    const check = () => {
+      const v = input.value.trim();
+      if (!v) { say.textContent = 'Enter a number.'; return; }
+      if (Number(v) === q.answer) {
+        el.classList.add('ok'); input.readOnly = true;
+        say.innerHTML = 'Correct! <b>' + q.why + '</b>';
+      } else {
+        el.classList.remove('no'); void el.offsetWidth; el.classList.add('no');
+        say.textContent = 'Not yet — try again!';
+      }
+    };
+    el.querySelector('.check').addEventListener('click', check);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') check(); });
+    input.addEventListener('input', () => { input.value = input.value.replace(/[^0-9-]/g, ''); });
+    el.querySelector('.hint').addEventListener('click', () => { if (!el.classList.contains('ok')) say.textContent = q.hint; });
+    quiz.append(el);
+  });
+</script>
+</body>
+</html>

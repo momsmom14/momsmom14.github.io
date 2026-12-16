@@ -7,6 +7,9 @@
 <meta name="description" content="숫자를 낮은 곳에서 높은 곳으로 이어 터뜨리는 모바일 숫자 퍼즐 RPG 카운트 캣. 귀여운 고양이 편이 되어 십이지 왕국에 맞서자! 지금 Google Play에서 무료로 받아 보세요.">
 <!-- SEO — 대표 주소 · 색인 허용. 검색 엔진 소유 확인 태그(google-site-verification · naver-site-verification)는 계정에서 받은 값을 여기에 넣는다 -->
 <link rel="canonical" href="https://momsmom14.github.io/games/count-cat/">
+<link rel="alternate" hreflang="ko" href="https://momsmom14.github.io/games/count-cat/">
+<link rel="alternate" hreflang="en" href="https://momsmom14.github.io/en/games/count-cat/">
+<link rel="alternate" hreflang="x-default" href="https://momsmom14.github.io/games/count-cat/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="google-site-verification" content="YKmZf1xuCIhSERSbgrpXg3dClX386Sqx3gCRI5yb3Cs">
 <meta name="naver-site-verification" content="a36093fe798f62adf6722c72de8a5b588d55b27a">
@@ -274,6 +277,10 @@
     *, *::before, *::after { animation: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
+  .lang { text-decoration: none; font-weight: 800; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 2px solid currentColor; white-space: nowrap; }
+  .lang:hover { opacity: .75; }
+  @media (max-width: 420px) { .top .brand { font-size: 0; gap: 0; } }
+  @media (max-width: 720px) { .top .lang { margin-left: auto; } .top .btn-play { margin-left: 0 !important; } }
 </style>
 </head>
 <body>
@@ -292,6 +299,7 @@
       <a href="#shots">스크린샷</a>
       <a href="#heroes">영웅</a>
     </nav>
+    <a class="lang" href="/en/games/count-cat/" hreflang="en" lang="en">EN</a>
     <a class="btn-play js-play" href="#"><svg><use href="#play"/></svg><span><small>GET IT ON</small>Google Play</span></a>
   </div>
 </header>

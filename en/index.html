@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- 생성물 — npm run site:web(tools/site-web.mjs)이 web/site/games.json에서 다시 쓴다. 손으로 고치지 않는다 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>momsmom — Puzzle games made of numbers · Count Cat · Crack the Pattern</title>
+<meta name="description" content="Mobile puzzle games by momsmom — Count Cat(카운트 캣), Crack the Pattern(숫자 규칙 찾기). Free on Google Play.">
+<link rel="canonical" href="https://momsmom14.github.io/en/">
+<link rel="alternate" hreflang="ko" href="https://momsmom14.github.io/">
+<link rel="alternate" hreflang="en" href="https://momsmom14.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://momsmom14.github.io/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#fff3dc">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="momsmom">
+<meta property="og:title" content="momsmom — Puzzle games made of numbers">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:description" content="Count Cat · Crack the Pattern — mobile puzzle games by momsmom">
+<meta property="og:image" content="https://momsmom14.github.io/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://momsmom14.github.io/en/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="momsmom — Puzzle games made of numbers">
+<meta name="twitter:description" content="Count Cat · Crack the Pattern — mobile puzzle games by momsmom">
+<meta name="twitter:image" content="https://momsmom14.github.io/img/og-en.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://momsmom14.github.io/#org","name":"momsmom","url":"https://momsmom14.github.io/","email":"momsmom14@gmail.com","sameAs":["https://www.youtube.com/channel/UC3_5f1y6QWhC20kdtrIttiQ","https://www.instagram.com/momsmom14/"]},{"@type":"WebSite","@id":"https://momsmom14.github.io/#site","url":"https://momsmom14.github.io/","name":"momsmom","inLanguage":["ko","en"],"publisher":{"@id":"https://momsmom14.github.io/#org"}},{"@type":"ItemList","name":"Games by momsmom","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"VideoGame","@id":"https://momsmom14.github.io/en/games/count-cat/#game","name":"Count Cat","alternateName":"카운트 캣","url":"https://momsmom14.github.io/en/games/count-cat/","image":"https://momsmom14.github.io/games/count-cat/img/og-en.png","description":"Link numbers 1–9 from low to high and blast them away. Gather the cat side's heroes and take on the twelve Zodiac kingdoms in this number-puzzle RPG.","genre":["Puzzle","RPG","Number puzzle"],"gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"GameApplication","installUrl":"https://play.google.com/store/apps/details?id=com.momsmom.ascenda","publisher":{"@id":"https://momsmom14.github.io/#org"}}},{"@type":"ListItem","position":2,"item":{"@type":"VideoGame","@id":"https://momsmom14.github.io/en/games/crack-the-pattern/#game","name":"Crack the Pattern","alternateName":"숫자 규칙 찾기","url":"https://momsmom14.github.io/en/games/crack-the-pattern/","image":"https://momsmom14.github.io/games/crack-the-pattern/img/og-en.png","description":"Matchsticks, neon, sequences, cross-math, rule deduction and more — over 1,000 stages of math brain puzzles on a single path. Race a friend sitting next to you on the same puzzles.","genre":["Puzzle","Math puzzle","Brain game"],"gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"GameApplication","installUrl":"https://play.google.com/store/apps/details?id=com.momsmom.crackthepattern","publisher":{"@id":"https://momsmom14.github.io/#org"}}}]}]}</script>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Jua&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* 스튜디오의 결 — 크림 종이 · 코코아 선 · 큰 라운드. 게임마다의 색은 카드의 --accent 하나로만 들어온다 */
+  :root {
+    --paper: #fffaf0; --cream: #fff3dc; --cream-2: #ffe9c4;
+    --cocoa: #5b3a29; --cocoa-soft: #8a6450;
+    --gold: #ffc23d; --line: 2.5px; --r-lg: 28px; --r-md: 18px;
+    --f-head: 'Jua', 'M PLUS Rounded 1c', sans-serif;
+    --f-latin: 'Baloo 2', 'Jua', sans-serif;
+    --f-body: 'M PLUS Rounded 1c', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--cream);
+    background-image: radial-gradient(circle, rgba(232,150,42,.13) 3px, transparent 3.5px); background-size: 34px 34px;
+    color: var(--cocoa); font: 500 16px/1.7 var(--f-body);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+
+  header { padding: 64px 0 36px; text-align: center; }
+  .logo {
+    margin: 0; font: 800 clamp(56px, 10vw, 104px)/.95 var(--f-latin); color: var(--gold);
+    -webkit-text-stroke: 5px var(--cocoa); paint-order: stroke fill; text-shadow: 0 6px 0 var(--cocoa);
+  }
+  .intro { margin: 22px auto 0; max-width: 560px; font: 400 clamp(19px, 2.4vw, 23px)/1.5 var(--f-head); }
+  .intro small { display: block; margin-top: 6px; font: 500 15px var(--f-body); color: var(--cocoa-soft); }
+
+  /* 카드는 세로형(그림 위 · 글 아래)이고 격자로 흐른다 — 게임이 늘면 줄이 늘 뿐 조형은 그대로다. 그림은 스토어 피처 그래픽(1024×500) 비율을 지킨다 */
+  .games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 30px; padding-bottom: 56px; align-items: stretch; }
+  .game {
+    display: flex; flex-direction: column; overflow: hidden;
+    background: var(--paper); border: var(--line) solid var(--cocoa); border-radius: var(--r-lg);
+    box-shadow: 0 7px 0 var(--cocoa);
+  }
+  .shot { display: block; border-bottom: var(--line) solid var(--cocoa); background: var(--cream-2); overflow: hidden; }
+  .shot img { width: 100%; height: auto; aspect-ratio: 1024 / 500; transition: transform .3s; }
+  .shot:hover img { transform: scale(1.03); }
+  .body { padding: 22px 24px 22px; display: flex; flex-direction: column; flex: 1; }
+  .title { display: flex; gap: 14px; align-items: center; }
+  .icon { width: 72px; height: 72px; border-radius: 18px; border: var(--line) solid var(--cocoa); box-shadow: 0 4px 0 var(--cocoa); flex: none; }
+  h2 { margin: 0; font: 400 30px/1.15 var(--f-head); }
+  h2 .sub { margin-left: 10px; font-size: 17px; color: var(--accent); }
+  .en { margin: 2px 0 0; font: 700 15px var(--f-latin); color: var(--cocoa-soft); }
+  .tagline { margin: 16px 0 4px; font: 400 21px/1.4 var(--f-head); color: var(--accent); }
+  .desc { margin: 0 0 14px; }
+  .tags { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-wrap: wrap; gap: 7px; }
+  .tags li { padding: 2px 12px; border: 2px solid var(--cocoa); border-radius: 999px; background: var(--cream); font: 700 13px var(--f-body); }
+  .actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 10px 20px; border-radius: 999px;
+    border: var(--line) solid var(--cocoa); box-shadow: 0 4px 0 var(--cocoa);
+    font: 400 18px var(--f-head); text-decoration: none; color: var(--cocoa); transition: transform .12s, box-shadow .12s;
+  }
+  a.btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--cocoa); }
+  a.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cocoa); }
+  .btn-more { background: var(--paper); }
+  .btn-play { background: linear-gradient(#ffd668, var(--gold)); padding-left: 16px; }
+  .btn-play svg { width: 20px; height: 20px; }
+  .btn-play small { display: block; font: 700 10px var(--f-body); opacity: .75; margin-bottom: -5px; }
+  .btn-play.soon { background: linear-gradient(#fff3d0, #ffe3a0); cursor: default; }
+  .links { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--cocoa-soft); }
+
+  footer { border-top: var(--line) solid var(--cocoa); background: var(--paper); padding: 28px 0 36px; text-align: center; font-size: 14px; color: var(--cocoa-soft); }
+  footer .social { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; }
+  footer .social a { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border: 2px solid var(--cocoa); border-radius: 999px; text-decoration: none; font-weight: 700; color: var(--cocoa); background: var(--cream); }
+  footer .social svg { width: 20px; height: 20px; }
+
+  @media (max-width: 560px) {
+    .body { padding: 20px 18px 18px; }
+    h2 { font-size: 26px; }
+    h2 .sub { display: block; margin: 2px 0 0; }
+  }
+  .note { margin: -6px 0 14px; font-size: 13px; color: var(--cocoa-soft); }
+  .langs { position: absolute; top: 14px; right: 16px; display: flex; gap: 4px; padding: 3px; border: 2px solid var(--cocoa); border-radius: 999px; background: var(--paper); font: 700 13px var(--f-body); }
+  .langs a, .langs b { padding: 3px 11px; border-radius: 999px; text-decoration: none; }
+  .langs b { background: var(--gold); }
+  .langs a:hover { background: var(--cream-2); }
+  header { position: relative; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="play" viewBox="0 0 24 24"><path d="M5 3.6v16.8c0 .9 1 1.4 1.7.9l13.5-8.4c.7-.4.7-1.4 0-1.8L6.7 2.7C6 2.2 5 2.7 5 3.6Z" fill="#5b3a29"/></symbol>
+</svg>
+
+<header>
+  <nav class="langs" aria-label="Language"><a href="/" hreflang="ko" lang="ko">한국어</a><b aria-current="true">English</b></nav>
+  <div class="wrap">
+    <h1 class="logo">momsmom</h1>
+    <p class="intro">We make puzzle games you play with numbers.<small>Android · Free to play</small></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap games">
+      <article class="game" style="--accent:#e8962a" id="count-cat">
+        <a class="shot" href="/en/games/count-cat/" aria-label="About Count Cat">
+          <img src="/games/count-cat/img/feature-en.webp" alt="Count Cat — Chain the numbers up. Blast them all!" width="1024" height="500">
+        </a>
+        <div class="body">
+          <div class="title">
+            <img class="icon" src="/games/count-cat/img/icon.webp" alt="" width="72" height="72">
+            <div>
+              <h2>Count Cat<span class="sub">The Zodiac War</span></h2>
+              <p class="en">카운트 캣</p>
+            </div>
+          </div>
+          <p class="tagline">Chain the numbers up. Blast them all!</p>
+          <p class="desc">Link numbers 1–9 from low to high and blast them away. Gather the cat side's heroes and take on the twelve Zodiac kingdoms in this number-puzzle RPG.</p>
+          <p class="note">※ In-game text: Korean and Traditional Chinese</p>
+          <ul class="tags"><li>Puzzle RPG</li><li>Hero collecting</li><li>Endless Tower</li><li>Weekly Raid</li></ul>
+          <div class="actions">
+            <a class="btn btn-more" href="/en/games/count-cat/">Learn more <span aria-hidden="true">→</span></a>
+            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.momsmom.ascenda" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+          </div>
+          <nav class="links" aria-label="Count Cat links"><a href="/count-cat/odds.html">Drop rates</a><a href="/count-cat/privacy.html">Privacy policy</a><a href="/count-cat/delete-account.html">Delete account</a></nav>
+        </div>
+      </article>
+      <article class="game" style="--accent:#c4501f" id="crack-the-pattern">
+        <a class="shot" href="/en/games/crack-the-pattern/" aria-label="About Crack the Pattern">
+          <img src="/games/crack-the-pattern/img/feature-en.webp" alt="Crack the Pattern — Spot the hidden rule first." width="1024" height="500" loading="lazy">
+        </a>
+        <div class="body">
+          <div class="title">
+            <img class="icon" src="/games/crack-the-pattern/img/icon.webp" alt="" width="72" height="72" loading="lazy">
+            <div>
+              <h2>Crack the Pattern<span class="sub">Math Puzzle</span></h2>
+              <p class="en">숫자 규칙 찾기</p>
+            </div>
+          </div>
+          <p class="tagline">Spot the hidden rule first.</p>
+          <p class="desc">Matchsticks, neon, sequences, cross-math, rule deduction and more — over 1,000 stages of math brain puzzles on a single path. Race a friend sitting next to you on the same puzzles.</p>
+          
+          <ul class="tags"><li>Math puzzles</li><li>1,000+ stages</li><li>Local versus</li><li>Offline</li></ul>
+          <div class="actions">
+            <a class="btn btn-more" href="/en/games/crack-the-pattern/">Learn more <span aria-hidden="true">→</span></a>
+            <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.momsmom.crackthepattern" target="_blank" rel="noopener"><svg><use href="#play"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+          </div>
+          <nav class="links" aria-label="Crack the Pattern links"><a href="https://sites.google.com/view/crack-the-pattern-privacy" target="_blank" rel="noopener">Privacy policy</a></nav>
+        </div>
+      </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="social">
+      <a href="https://www.youtube.com/channel/UC3_5f1y6QWhC20kdtrIttiQ" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#ef3b2d" stroke="#5b3a29" stroke-width="1.6"/><path d="M10 8.8v6.4l5.4-3.2z" fill="#fff"/></svg>
+        YouTube
+      </a>
+      <a href="https://www.instagram.com/momsmom14/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6" fill="#e1306c" stroke="#5b3a29" stroke-width="1.6"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+        Instagram
+      </a>
+    </div>
+    <p><a href="mailto:momsmom14@gmail.com">Contact momsmom14@gmail.com</a></p>
+    © 2026 momsmom
+  </div>
+</footer>
+</body>
+</html>
