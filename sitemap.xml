@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- 생성물 — npm run site:web -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://momsmom14.github.io/</loc><lastmod>2026-10-30</lastmod></url>
-  <url><loc>https://momsmom14.github.io/count-cat/odds.html</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://momsmom14.github.io/count-cat/privacy.html</loc><lastmod>2026-10-16</lastmod></url>
-  <url><loc>https://momsmom14.github.io/count-cat/delete-account.html</loc><lastmod>2026-10-16</lastmod></url>
+  <url><loc>https://momsmom14.github.io/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://momsmom14.github.io/games/count-cat/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://momsmom14.github.io/games/crack-the-pattern/</loc><lastmod>2026-12-16</lastmod></url>
+  <url><loc>https://momsmom14.github.io/count-cat/odds.html</loc></url>
+  <url><loc>https://momsmom14.github.io/count-cat/privacy.html</loc></url>
+  <url><loc>https://momsmom14.github.io/count-cat/delete-account.html</loc></url>
 </urlset>
